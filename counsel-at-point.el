@@ -140,13 +140,11 @@ using `default-directory' as a fallback."
    ((and (fboundp 'project-current) (fboundp 'project-root))
     (let ((project (funcall #'project-current)))
       (and project (funcall #'project-root project))))
-   (t
-    (or (when buffer-file-name
-          (let ((vc-backend
+   (buffer-file-name
+    (when-let* ((vc-backend
                  (ignore-errors
                    (vc-responsible-backend buffer-file-name))))
-            (when vc-backend
-              (vc-call-backend vc-backend 'root buffer-file-name))))))))
+      (vc-call-backend vc-backend 'root buffer-file-name)))))
 
 (defun counsel-at-point--thing-at-point-impl ()
   "Return the value from the `counsel-at-point-thing-at-point' callback."

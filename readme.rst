@@ -66,10 +66,10 @@ Customization
 -------------
 
 ``counsel-at-point-project-root`` (``'counsel-at-point-project-root-default``)
-   Find the projects root-directory from the current buffer.
+   Find the project's root directory from the current buffer.
    This callback takes no arguments and must return a string or nil.
 
-   The default functions uses ``find-file-in-project``, ``projectile``, ``project`` when available,
+   The default function uses ``find-file-in-project``, ``projectile``, ``project`` when available,
    falling back to version-control and finally ``default-directory`` if all other methods fail.
 
 ``counsel-at-point-thing-at-point`` (``'symbol-at-point``)
